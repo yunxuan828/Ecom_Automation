@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+config/shops.json
+config/shops.json.bak
+config/shops.json.tmp
+config/*.bak
+config/*.tmp
+sessions/
+
+# Runtime state and outputs
+data/
+out/
+logs/
+backups/
+*.log
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite3
+*.xlsx
+*.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

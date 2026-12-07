@@ -1,0 +1,193 @@
+{
+  "source": {
+    "note": "Synthetic sample payloads illustrating Shopee bundle-deal pricing (order detail reports a literal 0 line price; escrow carries the line total). All identifiers are fake.",
+    "shopId": "sp_demo_d"
+  },
+  "orders": {
+    "260626DEMO0003": {
+      "orderDetail": {
+        "order_sn": "260626DEMO0003",
+        "item_list": [
+          {
+            "item_id": 10000000001,
+            "line_item_id": 200000000000001,
+            "model_id": 100000000001,
+            "model_sku": "DEMOFOOD1KG",
+            "model_name": "1 KG",
+            "model_original_price": 90,
+            "model_discounted_price": 0,
+            "model_quantity_purchased": 2,
+            "promotion_type": "bundle_deal"
+          }
+        ]
+      },
+      "escrowDetail": {
+        "order_sn": "260626DEMO0003",
+        "order_income": {
+          "buyer_total_amount": 105.16,
+          "buyer_paid_shipping_fee": 0,
+          "voucher_from_seller": 0,
+          "voucher_from_shopee": 23.09,
+          "order_original_price": 180,
+          "order_discounted_price": 128.25,
+          "items": [
+            {
+              "item_id": 10000000001,
+              "line_item_id": 200000000000001,
+              "model_id": 100000000001,
+              "model_sku": "DEMOFOOD1KG",
+              "model_name": "1 KG",
+              "quantity_purchased": 2,
+              "original_price": 180,
+              "selling_price": 135,
+              "discounted_price": 128.25,
+              "seller_discount": 51.75,
+              "shopee_discount": 0,
+              "activity_type": "bundle_deal"
+            }
+          ]
+        }
+      }
+    },
+    "260717DEMO0001": {
+      "orderDetail": {
+        "order_sn": "260717DEMO0001",
+        "item_list": [
+          {
+            "item_id": 10000000001,
+            "line_item_id": 200000000000002,
+            "model_id": 100000000001,
+            "model_sku": "DEMOFOOD1KG",
+            "model_name": "1 KG",
+            "model_original_price": 90,
+            "model_discounted_price": 0,
+            "model_quantity_purchased": 2,
+            "promotion_type": "bundle_deal"
+          },
+          {
+            "item_id": 10000000001,
+            "line_item_id": 200000000000003,
+            "model_id": 100000000001,
+            "model_sku": "DEMOFOOD1KG",
+            "model_name": "1 KG",
+            "model_original_price": 90,
+            "model_discounted_price": 67.5,
+            "model_quantity_purchased": 1,
+            "promotion_type": ""
+          }
+        ]
+      },
+      "escrowDetail": {
+        "order_sn": "260717DEMO0001",
+        "order_income": {
+          "buyer_total_amount": 133.94,
+          "buyer_paid_shipping_fee": 7,
+          "voucher_from_seller": 15,
+          "voucher_from_shopee": 54.23,
+          "order_original_price": 270,
+          "order_discounted_price": 195.75,
+          "items": [
+            {
+              "item_id": 10000000001,
+              "line_item_id": 200000000000002,
+              "model_id": 100000000001,
+              "model_sku": "DEMOFOOD1KG",
+              "model_name": "1 KG",
+              "quantity_purchased": 2,
+              "original_price": 180,
+              "selling_price": 135,
+              "discounted_price": 128.25,
+              "seller_discount": 51.75,
+              "shopee_discount": 0,
+              "activity_type": "bundle_deal"
+            },
+            {
+              "item_id": 10000000001,
+              "line_item_id": 200000000000003,
+              "model_id": 100000000001,
+              "model_sku": "DEMOFOOD1KG",
+              "model_name": "1 KG",
+              "quantity_purchased": 1,
+              "original_price": 90,
+              "selling_price": 67.5,
+              "discounted_price": 67.5,
+              "seller_discount": 22.5,
+              "shopee_discount": 0,
+              "activity_type": ""
+            }
+          ]
+        }
+      }
+    },
+    "260629DEMO0002": {
+      "orderDetail": {
+        "order_sn": "260629DEMO0002",
+        "item_list": [
+          {
+            "item_id": 10000000004,
+            "line_item_id": 200000000000004,
+            "model_id": 0,
+            "model_sku": "",
+            "model_name": "",
+            "model_original_price": 13.9,
+            "model_discounted_price": 0,
+            "model_quantity_purchased": 2,
+            "promotion_type": "bundle_deal"
+          },
+          {
+            "item_id": 10000000005,
+            "line_item_id": 200000000000005,
+            "model_id": 0,
+            "model_sku": "",
+            "model_name": "",
+            "model_original_price": 13.9,
+            "model_discounted_price": 0,
+            "model_quantity_purchased": 1,
+            "promotion_type": "bundle_deal"
+          }
+        ]
+      },
+      "escrowDetail": {
+        "order_sn": "260629DEMO0002",
+        "order_income": {
+          "buyer_total_amount": 36.07,
+          "buyer_paid_shipping_fee": 3,
+          "voucher_from_seller": 0,
+          "voucher_from_shopee": 2.61,
+          "order_original_price": 41.7,
+          "order_discounted_price": 35.5,
+          "items": [
+            {
+              "item_id": 10000000004,
+              "line_item_id": 200000000000004,
+              "model_id": 0,
+              "model_sku": "",
+              "model_name": "",
+              "quantity_purchased": 2,
+              "original_price": 27.8,
+              "selling_price": 27.8,
+              "discounted_price": 23.67,
+              "seller_discount": 4.13,
+              "shopee_discount": 0,
+              "activity_type": "bundle_deal"
+            },
+            {
+              "item_id": 10000000005,
+              "line_item_id": 200000000000005,
+              "model_id": 0,
+              "model_sku": "",
+              "model_name": "",
+              "quantity_purchased": 1,
+              "original_price": 13.9,
+              "selling_price": 13.9,
+              "discounted_price": 11.83,
+              "seller_discount": 2.07,
+              "shopee_discount": 0,
+              "activity_type": "bundle_deal"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+*/30 * * * * cd /opt/shipping-worker && /usr/bin/node src/index.js run --once >> logs/cron.log 2>&1

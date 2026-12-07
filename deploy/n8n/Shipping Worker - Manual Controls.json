@@ -1,0 +1,96 @@
+{
+  "name": "Shipping Worker - Manual Controls",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "node-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"action\": \"retry\",\n  \"jobKey\": \"lazada:lz_shop_01:PACKAGE_ID\",\n  \"reason\": \"manual\"\n}"
+      },
+      "id": "node-2",
+      "name": "Set Control Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -256,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\n\n// SECURITY: these values end up in a shell command. Never interpolate them\n// without validating against a strict allowlist first. Anything that does not\n// match is rejected outright (no escaping / sanitising attempts).\nconst JOB_KEY_PATTERN = /^[A-Za-z0-9_.:-]{1,200}$/;   // e.g. lazada:lz_shop_01:PACKAGE_ID\nconst REASON_PATTERN = /^[A-Za-z0-9 _.,:-]{1,200}$/;  // plain words only, no quotes or shell metacharacters\n\nfunction requireJobKey(value) {\n  if (typeof value !== 'string' || !JOB_KEY_PATTERN.test(value) || value.startsWith('-')) {\n    throw new Error('Rejected jobKey: only letters, digits and _ . : - are allowed (max 200 chars, must not start with -)');\n  }\n  return value;\n}\n\nfunction requireReason(value) {\n  const reason = value === undefined || value === null || value === '' ? 'manual skip' : value;\n  if (typeof reason !== 'string' || !REASON_PATTERN.test(reason)) {\n    throw new Error('Rejected reason: only letters, digits, spaces and _ . , : - are allowed (max 200 chars)');\n  }\n  return reason;\n}\n\nlet command = '';\nif (input.action === 'retry') {\n  command = `cd /opt/shipping-worker && npm run retry-job -- '${requireJobKey(input.jobKey)}'`;\n} else if (input.action === 'skip') {\n  command = `cd /opt/shipping-worker && npm run skip-job -- '${requireJobKey(input.jobKey)}' '${requireReason(input.reason)}'`;\n} else if (input.action === 'run_now') {\n  command = 'cd /opt/shipping-worker && npm run run:once';\n} else {\n  throw new Error('Unsupported action (expected retry, skip or run_now)');\n}\n\nreturn [{ json: { ...input, command } }];"
+      },
+      "id": "node-3",
+      "name": "Build Shell Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -32,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "command": "={{$json.command}}"
+      },
+      "id": "node-4",
+      "name": "Execute Control Command",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        208,
+        -32
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Control Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Control Input": {
+      "main": [
+        [
+          {
+            "node": "Build Shell Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Shell Command": {
+      "main": [
+        [
+          {
+            "node": "Execute Control Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

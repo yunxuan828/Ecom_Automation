@@ -1,0 +1,39 @@
+{
+  "name": "ecom-automation",
+  "version": "1.0.0",
+  "description": "Marketplace order fulfillment automation for Lazada and Shopee: order processing, AWB labels, Excel reports, OneDrive upload and an operations dashboard",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "author": "YunXuan Lee",
+  "license": "MIT",
+  "scripts": {
+    "run:once": "node src/index.js run --once",
+    "run:loop": "node src/index.js run --loop",
+    "auth:lazada-local": "node src/index.js auth:lazada-local",
+    "auth:shopee-callback": "node src/index.js auth:shopee-callback",
+    "verify:shopee-sandbox": "node src/index.js verify:shopee-sandbox",
+    "verify:lazada-readonly": "node src/index.js verify:lazada-readonly",
+    "retry-job": "node src/index.js retry-job",
+    "skip-job": "node src/index.js skip-job",
+    "test": "node --test test/*.test.js",
+    "drills": "node src/scripts/stabilityDrills.js",
+    "dashboard": "node src/dashboard/server.js"
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.9.1",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.22.1",
+    "express-session": "^1.19.0",
+    "nodemailer": "^8.0.3",
+    "p-limit": "^3.1.0",
+    "pdf-lib": "^1.17.1",
+    "session-file-store": "^1.5.0"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.52.0"
+  }
+}

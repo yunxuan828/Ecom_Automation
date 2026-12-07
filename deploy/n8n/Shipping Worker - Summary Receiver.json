@@ -1,0 +1,86 @@
+{
+  "name": "Shipping Worker - Summary Receiver",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "shipping-worker-summary",
+        "httpMethod": "POST",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-1",
+      "name": "Summary Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Shipping Worker Summary Token (placeholder)"
+        }
+      },
+      "notes": "Requires a Header Auth credential: Name = Authorization, Value = Bearer <same value as N8N_NOTIFY_WEBHOOK_TOKEN>. Select your own credential after import; the bundled reference is a placeholder."
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json;\n\nreturn [{\n  json: {\n    ok: true,\n    receivedAt: new Date().toISOString(),\n    runId: body.runId,\n    shopsEnabled: body.shopsEnabled,\n    discovered: body.discovered,\n    processed: body.processed,\n    done: body.done,\n    failedRetryable: body.failedRetryable,\n    failedManual: body.failedManual,\n    reportPath: body.report?.oneDrivePath || null,\n    errors: body.errors || []\n  }\n}];"
+      },
+      "id": "node-2",
+      "name": "Normalize Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}",
+        "options": {}
+      },
+      "id": "node-3",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Summary Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Summary": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

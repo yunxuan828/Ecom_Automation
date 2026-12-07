@@ -1,0 +1,18 @@
+[Unit]
+Description=Shipping Worker (Shopee/Lazada)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/shipping-worker
+EnvironmentFile=/opt/shipping-worker/.env
+ExecStart=/usr/bin/node /opt/shipping-worker/src/index.js run --once
+User=shipping
+Group=shipping
+TimeoutStartSec=1800
+Nice=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
